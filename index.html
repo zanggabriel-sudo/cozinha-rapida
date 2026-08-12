@@ -596,7 +596,7 @@
             <a href="#" class="logo" onclick="switchTab('home')">
                 Trigo <span>& Bit</span>
             </a>
-            <button class="like-btn" id="site-like-btn" title="Gostar do site" onclick="toggleLike(this)">
+            <button class="like-btn" id="site-like-btn" title="Gostar do site" onclick="toggleLike(this, event)">
                 &#10084;
             </button>
 
@@ -1049,7 +1049,7 @@
                     <div class="recipe-meta">
                         <span>⏱️ ${recipe.prepTime}</span>
                         <span>🍽️ ${recipe.yield}</span>
-                        <button class="like-btn" title="Gostar da receita" onclick="toggleLike(this)">
+                        <button class="like-btn" title="Gostar da receita" onclick="toggleLike(this, event)">
                             &#10084;
                         </button>
                     </div>
@@ -1133,7 +1133,11 @@
 
         
         // FUNÇÃO PARA ALTERNAR O ESTADO DE "GOSTEI" (CORAÇÃO)
-        function toggleLike(element) {
+        function toggleLike(element, event) {
+            if (event) {
+                event.stopPropagation();
+                event.preventDefault();
+            }
             element.classList.toggle('liked');
         }
 
