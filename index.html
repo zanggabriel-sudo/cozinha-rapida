@@ -19,7 +19,6 @@
             --text-secondary: #6e5e56;
             --text-muted: #9c8c82;
             --border-color: #f0e4d2;
-            --code-bg: #2d2623;
             --shadow: 0 10px 30px rgba(74, 55, 40, 0.06);
             --shadow-hover: 0 15px 35px rgba(74, 55, 40, 0.12);
             --radius: 16px;
@@ -43,7 +42,7 @@
 
         /* HEADER & NAVIGATION */
         header {
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
@@ -58,6 +57,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .logo {
@@ -77,6 +82,39 @@
             font-size: 1.5rem;
         }
 
+        /* ESTILO DO CORAÇÃO / BOTÃO DE GOSTEI */
+        .heart-btn {
+            background: transparent;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 2rem; /* Tamanho bem visível e destacado */
+            color: #888888; /* Cinza inicial */
+            transition: transform 0.2s ease, color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            user-select: none;
+            line-height: 1;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.25);
+        }
+
+        /* CLASSE QUANDO ATIVADO/CURTIDO */
+        .heart-btn.active {
+            color: #e74c3c !important; /* Vermelho vivo */
+            animation: pulse 0.3s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1.25); }
+        }
+
         nav {
             display: flex;
             gap: 1.5rem;
@@ -94,9 +132,6 @@
             padding: 0.6rem 1rem;
             border-radius: 30px;
             transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .nav-btn:hover, .nav-btn.active {
@@ -141,7 +176,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* HERO SECTION (HOME) */
+        /* HERO SECTION */
         .hero {
             background: linear-gradient(135deg, #ffffff 0%, var(--bg-alt) 100%);
             border: 1px solid var(--border-color);
@@ -151,18 +186,6 @@
             position: relative;
             overflow: hidden;
             box-shadow: var(--shadow);
-        }
-
-        .hero::after {
-            content: '{ }';
-            font-family: 'JetBrains Mono', monospace;
-            position: absolute;
-            right: 3rem;
-            bottom: 1rem;
-            font-size: 10rem;
-            color: var(--trigo-light);
-            opacity: 0.25;
-            pointer-events: none;
         }
 
         .hero h1 {
@@ -204,7 +227,6 @@
             font-size: 0.85rem;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
         /* SECTION HEADERS */
@@ -233,7 +255,7 @@
             border-radius: 3px;
         }
 
-        /* CATEGORY FILTERS */
+        /* FILTERS */
         .filters {
             display: flex;
             gap: 0.8rem;
@@ -256,39 +278,6 @@
             background-color: var(--trigo-accent);
             color: #fff;
             border-color: var(--trigo-accent);
-        }
-
-        /* SEARCH BAR */
-        .search-box {
-            position: relative;
-            margin-bottom: 2.5rem;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 1.2rem 1.5rem 1.2rem 3.5rem;
-            border-radius: var(--radius);
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-card);
-            font-size: 1.1rem;
-            font-family: 'Inter', sans-serif;
-            color: var(--text-primary);
-            box-shadow: var(--shadow);
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .search-input:focus {
-            border-color: var(--trigo-accent);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 1.2rem;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.3rem;
-            color: var(--trigo-accent);
         }
 
         /* RECIPE GRID */
@@ -334,7 +323,6 @@
             font-size: 0.75rem;
             color: var(--trigo-dark);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
             margin-bottom: 0.5rem;
         }
 
@@ -348,6 +336,7 @@
         .recipe-meta {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             font-size: 0.85rem;
             color: var(--text-muted);
             margin-top: auto;
@@ -355,7 +344,32 @@
             border-top: 1px dashed var(--border-color);
         }
 
-        /* RECIPE DETAIL MODAL/VIEW */
+        /* SEARCH BAR */
+        .search-box {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3rem;
+            color: var(--trigo-accent);
+        }
+
+        /* DETAIL VIEW */
         .recipe-detail {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -375,7 +389,6 @@
         .recipe-detail-title {
             font-family: 'Playfair Display', serif;
             font-size: 2.3rem;
-            color: var(--text-primary);
         }
 
         .btn-back {
@@ -384,18 +397,12 @@
             padding: 0.5rem 1rem;
             border-radius: 20px;
             cursor: pointer;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
         }
 
         .recipe-detail-grid {
             display: grid;
             grid-template-columns: 1fr 2fr;
             gap: 2.5rem;
-        }
-
-        @media (max-width: 768px) {
-            .recipe-detail-grid { grid-template-columns: 1fr; }
         }
 
         .ingredients-box {
@@ -405,12 +412,6 @@
             border: 1px solid var(--border-color);
         }
 
-        .ingredients-box h3 {
-            font-family: 'Playfair Display', serif;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-        }
-
         .ingredients-list {
             list-style-type: none;
         }
@@ -418,21 +419,6 @@
         .ingredients-list li {
             padding: 0.5rem 0;
             border-bottom: 1px solid rgba(0,0,0,0.05);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .ingredients-list li::before {
-            content: '•';
-            color: var(--trigo-accent);
-            font-weight: bold;
-        }
-
-        .steps-box h3 {
-            font-family: 'Playfair Display', serif;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
         }
 
         .steps-list {
@@ -441,7 +427,6 @@
 
         .steps-list li {
             margin-bottom: 1rem;
-            line-height: 1.7;
         }
 
         .ai-prompt-btn {
@@ -451,25 +436,14 @@
             border: none;
             padding: 0.8rem 1.5rem;
             border-radius: 25px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: opacity 0.2s;
         }
 
-        .ai-prompt-btn:hover {
-            opacity: 0.9;
-        }
-
-        /* AI CHATBOT INTERFACE */
+        /* CHATBOT */
         .ai-chat-container {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius);
-            box-shadow: var(--shadow);
             display: flex;
             flex-direction: column;
             height: 600px;
@@ -495,7 +469,6 @@
             justify-content: center;
             color: white;
             font-weight: bold;
-            font-family: 'JetBrains Mono', monospace;
         }
 
         .ai-chat-messages {
@@ -512,30 +485,18 @@
             padding: 1rem 1.2rem;
             border-radius: 18px;
             font-size: 0.95rem;
-            line-height: 1.5;
         }
 
         .message.user {
             align-self: flex-end;
             background: var(--trigo-accent);
             color: white;
-            border-bottom-right-radius: 4px;
         }
 
         .message.bot {
             align-self: flex-start;
             background: var(--bg-alt);
-            color: var(--text-primary);
-            border-bottom-left-radius: 4px;
             border: 1px solid var(--border-color);
-        }
-
-        .message.bot code {
-            font-family: 'JetBrains Mono', monospace;
-            background: rgba(0,0,0,0.05);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 0.85rem;
         }
 
         .ai-chat-input {
@@ -543,7 +504,6 @@
             border-top: 1px solid var(--border-color);
             display: flex;
             gap: 10px;
-            background: var(--bg-card);
         }
 
         .ai-input-field {
@@ -552,11 +512,6 @@
             border-radius: 25px;
             border: 1px solid var(--border-color);
             outline: none;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .ai-input-field:focus {
-            border-color: var(--trigo-accent);
         }
 
         .btn-send {
@@ -566,10 +521,8 @@
             padding: 0 1.5rem;
             border-radius: 25px;
             cursor: pointer;
-            font-weight: 600;
         }
 
-        /* FOOTER */
         footer {
             margin-top: 4rem;
             background-color: var(--bg-card);
@@ -579,27 +532,21 @@
             font-size: 0.9rem;
             color: var(--text-muted);
         }
-
-        .footer-tech {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            margin-top: 0.5rem;
-            color: var(--trigo-dark);
-        }
     </style>
 </head>
 <body>
 
     <header>
         <div class="header-container">
-            
-            <a href="#" class="logo" onclick="switchTab('home')">
-                Trigo <span>& Bit</span>
-            </a>
-            <button class="like-btn" id="site-like-btn" title="Gostar do site" onclick="toggleLike(this, event)">
-                &#10084;
-            </button>
-
+            <div class="logo-area">
+                <a href="#" class="logo" onclick="switchTab('home')">
+                    Trigo <span>& Bit</span>
+                </a>
+                <!-- CORAÇÃO DE AVALIAÇÃO DO SITE (GRANDE E VISÍVEL) -->
+                <button class="heart-btn" title="Gostar do site" onclick="toggleHeart(this, event)">
+                    ♥
+                </button>
+            </div>
             <nav>
                 <button class="nav-btn active" id="btn-home" onclick="switchTab('home')">Início</button>
                 <button class="nav-btn" id="btn-receitas" onclick="switchTab('receitas')">Receitas</button>
@@ -641,9 +588,7 @@
                 <div class="section-header">
                     <h2>Destaques do Dia</h2>
                 </div>
-                <div class="recipe-grid" id="featured-grid">
-                    <!-- Inserido dinamicamente via JS -->
-                </div>
+                <div class="recipe-grid" id="featured-grid"></div>
             </section>
         </div>
 
@@ -660,11 +605,9 @@
                 <button class="filter-chip" onclick="filterCategory('jantar', this)">Jantar</button>
             </div>
 
-            <div class="recipe-grid" id="main-recipe-grid">
-                <!-- Inserido dinamicamente via JS -->
-            </div>
+            <div class="recipe-grid" id="main-recipe-grid"></div>
 
-            <!-- VIEW DE DETALHES DA RECEITA -->
+            <!-- VIEW DE DETALHES -->
             <div id="recipe-view" style="display: none;" class="recipe-detail">
                 <div class="recipe-detail-header">
                     <div>
@@ -678,16 +621,12 @@
                         <img id="detail-image" src="" alt="" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius); margin-bottom: 1.5rem; border: 1px solid var(--border-color);">
                         <div class="ingredients-box">
                             <h3>Ingredientes</h3>
-                            <ul class="ingredients-list" id="detail-ingredients">
-                                <!-- Inserido via JS -->
-                            </ul>
+                            <ul class="ingredients-list" id="detail-ingredients"></ul>
                         </div>
                     </div>
                     <div class="steps-box">
                         <h3>Modo de Preparo</h3>
-                        <ol class="steps-list" id="detail-steps">
-                            <!-- Inserido via JS -->
-                        </ol>
+                        <ol class="steps-list" id="detail-steps"></ol>
                         <button class="ai-prompt-btn" onclick="askAiAboutCurrentRecipe()">
                             🤖 Dúvidas sobre esta receita? Pergunte à IA
                         </button>
@@ -703,11 +642,9 @@
             </div>
             <div class="search-box">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="search-input" class="search-input" placeholder="Digite um ingrediente ou nome (ex: milho, frango, batata, chocolate, strogonoff)..." oninput="handleSearch()">
+                <input type="text" id="search-input" class="search-input" placeholder="Digite um ingrediente ou nome..." oninput="handleSearch()">
             </div>
-            <div class="recipe-grid" id="search-results-grid">
-                <!-- Resultados da busca -->
-            </div>
+            <div class="recipe-grid" id="search-results-grid"></div>
         </div>
 
         <!-- ABA 4: CHEF IA -->
@@ -720,16 +657,16 @@
                     <div class="ai-avatar">IA</div>
                     <div>
                         <strong>Assistente Culinário & Chef</strong>
-                        <div style="font-size: 0.8rem; color: var(--text-muted);">Online - Pronto para tirar dúvidas gastronômicas</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Online</div>
                     </div>
                 </div>
                 <div class="ai-chat-messages" id="chat-messages">
                     <div class="message bot">
-                        Olá! Sou o assistente gastronômico do <strong>Trigo & Bit</strong>. Pode me perguntar sobre substituições de ingredientes, tempos de forno, equivalências de medidas ou dicas para acertar suas receitas!
+                        Olá! Sou o assistente gastronômico do <strong>Trigo & Bit</strong>. Como posso te ajudar com as receitas hoje?
                     </div>
                 </div>
                 <div class="ai-chat-input">
-                    <input type="text" id="chat-input" class="ai-input-field" placeholder="Ex: Como substituir o creme de leite no Strogonoff?" onkeypress="handleKeyPress(event)">
+                    <input type="text" id="chat-input" class="ai-input-field" placeholder="Digite sua pergunta..." onkeypress="handleKeyPress(event)">
                     <button class="btn-send" onclick="sendMessage()">Enviar</button>
                 </div>
             </div>
@@ -738,11 +675,10 @@
 
     <footer>
         <p><strong>Trigo & Bit</strong> - Culinária Digital & Gastronomia Computacional</p>
-        <p class="footer-tech">Desenvolvido com HTML5, CSS3 Purista e JavaScript Vanilla</p>
     </footer>
 
     <script>
-        // BASE DE DADOS COM AS IMAGENS EXATAS E CORRESPONDENTES SOLICITADAS
+        // BASE DE DADOS COM AS IMAGENS CERTAS
         const recipes = [
             {
                 id: 'bolo-milho',
@@ -902,7 +838,7 @@
                     '2 xícaras de arroz arbóreo',
                     '2 talos de alho-poró fatiados',
                     '1/2 xícara de vinho branco',
-                    '1 liter of caldo de legumes quente',
+                    '1 litro de caldo de legumes quente',
                     '2 colheres (sopa) de manteiga',
                     '100g de queijo parmesão'
                 ],
@@ -985,6 +921,14 @@
 
         let selectedRecipeForAi = null;
 
+        // FUNÇÃO DE ALTERNAR O CORAÇÃO (FICA VERMELHO AO CLICAR)
+        function toggleHeart(buttonElement, event) {
+            if (event) {
+                event.stopPropagation(); // Evita acionar o clique do card de receita
+            }
+            buttonElement.classList.toggle('active');
+        }
+
         // INICIALIZAÇÃO DA PÁGINA
         document.addEventListener('DOMContentLoaded', () => {
             renderFeatured();
@@ -1031,9 +975,6 @@
             card.className = 'recipe-card';
             
             card.onclick = (e) => {
-                // Impede que o clique no coração abra a receita
-                if (e.target.closest('.like-btn')) return;
-                
                 if (isFromHome) {
                     switchTab('receitas');
                 }
@@ -1045,15 +986,13 @@
                 <div class="recipe-body">
                     <span class="recipe-tag">${recipe.tag}</span>
                     <h3 class="recipe-title">${recipe.title}</h3>
-                    
                     <div class="recipe-meta">
-                        <span>⏱️ ${recipe.prepTime}</span>
-                        <span>🍽️ ${recipe.yield}</span>
-                        <button class="like-btn" title="Gostar da receita" onclick="toggleLike(this, event)">
-                            &#10084;
+                        <span>⏱️ ${recipe.prepTime} | 🍽️ ${recipe.yield}</span>
+                        <!-- CORAÇÃO DE AVALIAÇÃO DA RECEITA -->
+                        <button class="heart-btn" title="Gostar desta receita" onclick="toggleHeart(this, event)">
+                            ♥
                         </button>
                     </div>
-
                 </div>
             `;
             return card;
@@ -1131,17 +1070,6 @@
             }
         }
 
-        
-        // FUNÇÃO PARA ALTERNAR O ESTADO DE "GOSTEI" (CORAÇÃO)
-        function toggleLike(element, event) {
-            if (event) {
-                event.stopPropagation();
-                event.preventDefault();
-            }
-            element.classList.toggle('liked');
-        }
-
-
         // MÓDULO CHEF IA
         function askAiAboutCurrentRecipe() {
             if (!selectedRecipeForAi) return;
@@ -1186,15 +1114,11 @@
             if (q.includes('polvilho')) {
                 return 'Para o <strong>Pão de Queijo</strong>: Se usar apenas polvilho doce, o pão ficará mais denso e macio por dentro. Se usar apenas polvilho azedo, ele cresce mais e fica mais aerado e crocante!';
             } else if (q.includes('milho') || q.includes('bolo')) {
-                return 'No <strong>Bolo de Milho</strong>: Você pode substituir o flocão de milho por fubá tradicional na mesma proporção. Dica tech: adicione 50g de coco ralado para aumentar o índice de umidade!';
-            } else if (q.includes('risoto') || q.includes('arroz')) {
-                return 'Para o <strong>Risoto</strong>: O segredo é nunca lavar o arroz arbóreo, pois você precisa do amido para dar o ponto cremoso. Caso não tenha vinho branco, pode usar algumas gotas de suco de limão no caldo!';
-            } else if (q.includes('strogonoff') || q.includes('estrogonofe') || q.includes('creme de leite')) {
-                return 'Para o <strong>Strogonoff</strong>: Se não tiver creme de leite, você pode usar iogurte natural não adoçado ou uma mistura de requeijão com um pouquinho de leite para dar o ponto!';
-            } else if (q.includes('pão') || q.includes('trigo')) {
-                return 'Para a fermentação de <strong>Pães</strong>: Se a sua cozinha estiver fria, coloque a massa para descansar dentro do forno desligado com uma xícara de água quente ao lado.';
+                return 'No <strong>Bolo de Milho</strong>: Você pode substituir o flocão de milho por fubá tradicional na mesma proporção!';
+            } else if (q.includes('strogonoff')) {
+                return 'Para o <strong>Strogonoff</strong>: Se não tiver creme de leite, você pode usar iogurte natural não adoçado ou requeijão!';
             } else {
-                return `Entendi sua dúvida sobre "<code>${query}</code>". Para obter o melhor resultado no cozimento ou panificação, recomendo manter a proporção exata de líquidos e farinha. Posso te ajudar com substituição de algum ingrediente específico?`;
+                return `Entendi sua dúvida sobre "${query}". Para obter o melhor resultado, siga as proporções indicadas na receita!`;
             }
         }
     </script>
