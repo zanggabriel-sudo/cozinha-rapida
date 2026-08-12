@@ -1,6 +1,4 @@
-import os
-
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -609,6 +607,7 @@ html_content = """<!DOCTYPE html>
     </header>
 
     <main>
+        <!-- ABA 1: INÍCIO -->
         <div id="tab-home" class="tab-content active">
             <section class="hero">
                 <h1>A arte da boa culinária com a precisão da tecnologia.</h1>
@@ -638,10 +637,12 @@ html_content = """<!DOCTYPE html>
                     <h2>Destaques do Dia</h2>
                 </div>
                 <div class="recipe-grid" id="featured-grid">
-                    </div>
+                    <!-- Inserido dinamicamente via JS -->
+                </div>
             </section>
         </div>
 
+        <!-- ABA 2: RECEITAS -->
         <div id="tab-receitas" class="tab-content">
             <div class="section-header">
                 <h2>Catálogo de Receitas</h2>
@@ -655,8 +656,10 @@ html_content = """<!DOCTYPE html>
             </div>
 
             <div class="recipe-grid" id="main-recipe-grid">
-                </div>
+                <!-- Inserido dinamicamente via JS -->
+            </div>
 
+            <!-- VIEW DE DETALHES DA RECEITA -->
             <div id="recipe-view" style="display: none;" class="recipe-detail">
                 <div class="recipe-detail-header">
                     <div>
@@ -671,13 +674,15 @@ html_content = """<!DOCTYPE html>
                         <div class="ingredients-box">
                             <h3>Ingredientes</h3>
                             <ul class="ingredients-list" id="detail-ingredients">
-                                </ul>
+                                <!-- Inserido via JS -->
+                            </ul>
                         </div>
                     </div>
                     <div class="steps-box">
                         <h3>Modo de Preparo</h3>
                         <ol class="steps-list" id="detail-steps">
-                            </ol>
+                            <!-- Inserido via JS -->
+                        </ol>
                         <button class="ai-prompt-btn" onclick="askAiAboutCurrentRecipe()">
                             🤖 Dúvidas sobre esta receita? Pergunte à IA
                         </button>
@@ -686,6 +691,7 @@ html_content = """<!DOCTYPE html>
             </div>
         </div>
 
+        <!-- ABA 3: PESQUISA -->
         <div id="tab-pesquisa" class="tab-content">
             <div class="section-header">
                 <h2>Pesquisa Inteligente</h2>
@@ -695,9 +701,11 @@ html_content = """<!DOCTYPE html>
                 <input type="text" id="search-input" class="search-input" placeholder="Digite um ingrediente ou nome (ex: milho, frango, batata, chocolate, strogonoff)..." oninput="handleSearch()">
             </div>
             <div class="recipe-grid" id="search-results-grid">
-                </div>
+                <!-- Resultados da busca -->
+            </div>
         </div>
 
+        <!-- ABA 4: CHEF IA -->
         <div id="tab-ia" class="tab-content">
             <div class="section-header">
                 <h2>Chef Virtual IA</h2>
@@ -729,7 +737,7 @@ html_content = """<!DOCTYPE html>
     </footer>
 
     <script>
-        // BASE DE DADOS COM IMAGENS REAIS E CORRESPONDENTES
+        // BASE DE DADOS COM AS IMAGENS EXATAS E CORRESPONDENTES SOLICITADAS
         const recipes = [
             {
                 id: 'bolo-milho',
@@ -739,7 +747,7 @@ html_content = """<!DOCTYPE html>
                 prepTime: '45 min',
                 yield: '8 porções',
                 isFeatured: true,
-                image: 'https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=600&q=80',
+                image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '1 lata de milho verde (com líquido)',
                     '1 lata de açúcar',
@@ -765,7 +773,7 @@ html_content = """<!DOCTYPE html>
                 prepTime: '40 min',
                 yield: '10 porções',
                 isFeatured: true,
-                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80',
+                image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '2 xícaras de farinha de trigo',
                     '1 xícara de chocolate em pó',
@@ -790,7 +798,7 @@ html_content = """<!DOCTYPE html>
                 prepTime: '50 min',
                 yield: '10 porções',
                 isFeatured: false,
-                image: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb4toMJH3wDa2QU6jxj-ZTTxWabCZAdMfZprJQmS3jnA&s=10',
                 ingredients: [
                     '3 cenouras médias picadas',
                     '3 ovos',
@@ -814,7 +822,7 @@ html_content = """<!DOCTYPE html>
                 prepTime: '1h 30min',
                 yield: '2 pães',
                 isFeatured: false,
-                image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
+                image: 'https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '1kg de farinha de trigo',
                     '10g de fermento biológico seco',
@@ -862,7 +870,7 @@ html_content = """<!DOCTYPE html>
                 prepTime: '10 min',
                 yield: '1 porção',
                 isFeatured: false,
-                image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80',
+                image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '1 ovo',
                     '2 colheres (sopa) de goma de tapioca ou polvilho',
@@ -907,7 +915,7 @@ html_content = """<!DOCTYPE html>
                 prepTime: '30 min',
                 yield: '4 porções',
                 isFeatured: true,
-                image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80',
+                image: 'https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '500g de peito de frango em cubos',
                     '1 caixa de creme de leite',
@@ -1167,10 +1175,4 @@ html_content = """<!DOCTYPE html>
         }
     </script>
 </body>
-</html>"""
-
-output_file = 'index.html'
-with open(output_file, 'w', encoding='utf-8') as f:
-    f.write(html_content)
-
-print(f"File updated successfully: {output_file}")
+</html>
