@@ -592,9 +592,14 @@
 
     <header>
         <div class="header-container">
+            
             <a href="#" class="logo" onclick="switchTab('home')">
                 Trigo <span>& Bit</span>
             </a>
+            <button class="like-btn" id="site-like-btn" title="Gostar do site" onclick="toggleLike(this)">
+                &#10084;
+            </button>
+
             <nav>
                 <button class="nav-btn active" id="btn-home" onclick="switchTab('home')">Início</button>
                 <button class="nav-btn" id="btn-receitas" onclick="switchTab('receitas')">Receitas</button>
@@ -737,7 +742,7 @@
     </footer>
 
     <script>
-        // BASE DE DADOS COM AS IMAGENS EXATAS E ATUALIZADAS ENVIADAS PELO USUÁRIO
+        // BASE DE DADOS COM AS IMAGENS EXATAS E CORRESPONDENTES SOLICITADAS
         const recipes = [
             {
                 id: 'bolo-milho',
@@ -897,7 +902,7 @@
                     '2 xícaras de arroz arbóreo',
                     '2 talos de alho-poró fatiados',
                     '1/2 xícara de vinho branco',
-                    '1 litro de caldo de legumes quente',
+                    '1 liter of caldo de legumes quente',
                     '2 colheres (sopa) de manteiga',
                     '100g de queijo parmesão'
                 ],
@@ -1025,7 +1030,10 @@
             const card = document.createElement('div');
             card.className = 'recipe-card';
             
-            card.onclick = () => {
+            card.onclick = (e) => {
+                // Impede que o clique no coração abra a receita
+                if (e.target.closest('.like-btn')) return;
+                
                 if (isFromHome) {
                     switchTab('receitas');
                 }
@@ -1037,10 +1045,15 @@
                 <div class="recipe-body">
                     <span class="recipe-tag">${recipe.tag}</span>
                     <h3 class="recipe-title">${recipe.title}</h3>
+                    
                     <div class="recipe-meta">
                         <span>⏱️ ${recipe.prepTime}</span>
                         <span>🍽️ ${recipe.yield}</span>
+                        <button class="like-btn" title="Gostar da receita" onclick="toggleLike(this)">
+                            &#10084;
+                        </button>
                     </div>
+
                 </div>
             `;
             return card;
@@ -1117,6 +1130,13 @@
                 });
             }
         }
+
+        
+        // FUNÇÃO PARA ALTERNAR O ESTADO DE "GOSTEI" (CORAÇÃO)
+        function toggleLike(element) {
+            element.classList.toggle('liked');
+        }
+
 
         // MÓDULO CHEF IA
         function askAiAboutCurrentRecipe() {
