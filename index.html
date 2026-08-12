@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trigo & Bit - Padaria Digital</title>
+    <title>Trigo & Bit - Padaria & Culinária Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -167,16 +167,16 @@
 
         .hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 3.2rem;
-            line-height: 1.2;
+            font-size: 3rem;
+            line-height: 1.25;
             margin-bottom: 1rem;
             color: var(--text-primary);
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--text-secondary);
-            max-width: 650px;
+            max-width: 680px;
             margin-bottom: 2rem;
         }
 
@@ -294,7 +294,7 @@
         /* RECIPE GRID */
         .recipe-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 2rem;
         }
 
@@ -340,7 +340,7 @@
 
         .recipe-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             margin-bottom: 0.8rem;
             color: var(--text-primary);
         }
@@ -374,7 +374,7 @@
 
         .recipe-detail-title {
             font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             color: var(--text-primary);
         }
 
@@ -610,16 +610,16 @@
         <!-- ABA 1: INÍCIO -->
         <div id="tab-home" class="tab-content active">
             <section class="hero">
-                <h1>A tradição do trigo com a precisão da tecnologia.</h1>
-                <p>Receitas clássicas de padaria e pratos para o jantar otimizados com inteligência computacional e tiradúvidas em tempo real.</p>
+                <h1>A arte da boa culinária com a precisão da tecnologia.</h1>
+                <p>Receitas práticas para o dia a dia, delícias de padaria e jantares especiais, tudo otimizado com inteligência computacional e tirar-dúvidas em tempo real.</p>
                 <div style="display: flex; gap: 1rem;">
                     <button class="filter-chip active" onclick="switchTab('receitas')">Explorar Receitas</button>
                     <button class="filter-chip" onclick="switchTab('ia')">Consultar Chef IA</button>
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <span class="stat-val">100%</span>
-                        <span class="stat-lbl">Testadas e Aprovadas</span>
+                        <span class="stat-val">10</span>
+                        <span class="stat-lbl">Receitas Práticas</span>
                     </div>
                     <div class="stat-item">
                         <span class="stat-val">&lt; 1s</span>
@@ -637,7 +637,7 @@
                     <h2>Destaques do Dia</h2>
                 </div>
                 <div class="recipe-grid" id="featured-grid">
-                    <!-- Inserido dinamicamente via JS -->
+                    <!-- Inserido dinamicamente via JS (5 Receitas) -->
                 </div>
             </section>
         </div>
@@ -656,10 +656,10 @@
             </div>
 
             <div class="recipe-grid" id="main-recipe-grid">
-                <!-- Inserido dinamicamente via JS -->
+                <!-- Inserido dinamicamente via JS (10 Receitas) -->
             </div>
 
-            <!-- VIEW DE DETALHES DA RECEITA (Escondido por padrão) -->
+            <!-- VIEW DE DETALHES DA RECEITA -->
             <div id="recipe-view" style="display: none;" class="recipe-detail">
                 <div class="recipe-detail-header">
                     <div>
@@ -669,11 +669,14 @@
                     <button class="btn-back" onclick="closeRecipeDetail()">← Voltar</button>
                 </div>
                 <div class="recipe-detail-grid">
-                    <div class="ingredients-box">
-                        <h3>Ingredientes</h3>
-                        <ul class="ingredients-list" id="detail-ingredients">
-                            <!-- Inserido via JS -->
-                        </ul>
+                    <div>
+                        <img id="detail-image" src="" alt="" style="width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius); margin-bottom: 1.5rem; border: 1px solid var(--border-color);">
+                        <div class="ingredients-box">
+                            <h3>Ingredientes</h3>
+                            <ul class="ingredients-list" id="detail-ingredients">
+                                <!-- Inserido via JS -->
+                            </ul>
+                        </div>
                     </div>
                     <div class="steps-box">
                         <h3>Modo de Preparo</h3>
@@ -695,7 +698,7 @@
             </div>
             <div class="search-box">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="search-input" class="search-input" placeholder="Digite um ingrediente ou nome (ex: milho, queijo, trigo, arroz)..." oninput="handleSearch()">
+                <input type="text" id="search-input" class="search-input" placeholder="Digite um ingrediente ou nome (ex: milho, frango, batata, chocolate)..." oninput="handleSearch()">
             </div>
             <div class="recipe-grid" id="search-results-grid">
                 <!-- Resultados da busca -->
@@ -711,17 +714,17 @@
                 <div class="ai-chat-header">
                     <div class="ai-avatar">IA</div>
                     <div>
-                        <strong>Assistente Padeiro & Chef</strong>
+                        <strong>Assistente Culinário & Chef</strong>
                         <div style="font-size: 0.8rem; color: var(--text-muted);">Online - Pronto para tirar dúvidas gastronômicas</div>
                     </div>
                 </div>
                 <div class="ai-chat-messages" id="chat-messages">
                     <div class="message bot">
-                        Olá! Sou o assistente técnico do <strong>Trigo & Bit</strong>. Pode me perguntar sobre substituições de ingredientes, tempos de forno, equivalências de medidas ou dicas de fermentação!
+                        Olá! Sou o assistente gastronômico do <strong>Trigo & Bit</strong>. Pode me perguntar sobre substituições de ingredientes, tempos de forno, equivalências de medidas ou dicas para acertar suas receitas!
                     </div>
                 </div>
                 <div class="ai-chat-input">
-                    <input type="text" id="chat-input" class="ai-input-field" placeholder="Ex: Como substituir o polvilho azedo no pão de queijo?" onkeypress="handleKeyPress(event)">
+                    <input type="text" id="chat-input" class="ai-input-field" placeholder="Ex: Como substituir o creme de leite no estrogonofe?" onkeypress="handleKeyPress(event)">
                     <button class="btn-send" onclick="sendMessage()">Enviar</button>
                 </div>
             </div>
@@ -729,61 +732,110 @@
     </main>
 
     <footer>
-        <p><strong>Trigo & Bit</strong> - Padaria Digital & Gastronomia Computacional</p>
+        <p><strong>Trigo & Bit</strong> - Culinária Digital & Gastronomia Computacional</p>
         <p class="footer-tech">Desenvolvido com HTML5, CSS3 Purista e JavaScript Vanilla</p>
     </footer>
 
     <script>
-        // BASE DE DADOS DE RECEITAS
+        // BASE DE DADOS COM 10 RECEITAS FÁCEIS E IMAGENS EXATAS
         const recipes = [
             {
                 id: 'bolo-milho',
                 title: 'Bolo de Milho Cremoso',
                 category: 'bolo',
-                tag: 'Bolo Tradicional',
+                tag: 'Bolos',
                 prepTime: '45 min',
                 yield: '8 porções',
+                isFeatured: true,
                 image: 'https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '1 lata de milho verde (com líquido)',
                     '1 lata de açúcar',
                     '1 lata de flocão de milho (milharina)',
-                    '1/2 lata de óleo de soja',
+                    '1/2 lata de óleo',
                     '1 lata de leite',
                     '3 ovos inteiros',
                     '1 colher (sopa) de fermento em pó'
                 ],
                 steps: [
                     'Bata no liquidificador o milho, os ovos, o óleo, o açúcar e o leite por 3 minutos.',
-                    'Adicione o flocão de milho e bata mais um pouco até homogeneizar.',
-                    'Por último, acrescente o fermento e misture delicadamente com uma espátula.',
+                    'Adicione o flocão de milho e bata até homogeneizar.',
+                    'Acrescente o fermento e misture delicadamente com uma espátula.',
                     'Despeje em uma forma untada e enfarinhada.',
-                    'Asse em forno pré-aquecido a 180°C por cerca de 40 minutos ou até dourar.'
+                    'Asse em forno pré-aquecido a 180°C por cerca de 40 minutos.'
+                ]
+            },
+            {
+                id: 'bolo-chocolate',
+                title: 'Bolo de Chocolate Simples de Liquidificador',
+                category: 'bolo',
+                tag: 'Bolos',
+                prepTime: '40 min',
+                yield: '10 porções',
+                isFeatured: true,
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80',
+                ingredients: [
+                    '2 xícaras de farinha de trigo',
+                    '1 xícara de chocolate em pó',
+                    '1 xícara de açúcar',
+                    '1 xícara de leite morno',
+                    '1/2 xícara de óleo',
+                    '2 ovos',
+                    '1 colher (sopa) de fermento'
+                ],
+                steps: [
+                    'Bata os ovos, o óleo, o leite e o açúcar no liquidificador por 2 minutos.',
+                    'Em uma tigela, junte a farinha e o chocolate em pó. Despeje a mistura do liquidificador e mexa bem.',
+                    'Adicione o fermento por último e misture devagar.',
+                    'Coloque em forma untada e asse a 180°C por 35 a 40 minutos.'
+                ]
+            },
+            {
+                id: 'bolo-cenoura',
+                title: 'Bolo de Cenoura com Cobertura de Chocolate',
+                category: 'bolo',
+                tag: 'Bolos',
+                prepTime: '50 min',
+                yield: '10 porções',
+                isFeatured: false,
+                image: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80',
+                ingredients: [
+                    '3 cenouras médias picadas',
+                    '3 ovos',
+                    '1/2 xícara de óleo',
+                    '2 xícaras de açúcar',
+                    '2 xícaras de farinha de trigo',
+                    '1 colher (sopa) de fermento em pó'
+                ],
+                steps: [
+                    'Bata as cenouras, os ovos e o óleo no liquidificador até obter um creme liso.',
+                    'Despeje em uma tigela com o açúcar e a farinha de trigo e misture bem.',
+                    'Adicione o fermento e incorpore delicadamente.',
+                    'Asse a 180°C por 40 minutos. Cubra com calda de chocolate quente.'
                 ]
             },
             {
                 id: 'pao-caseiro',
-                title: 'Pão de Ló de Trigo Artesanal',
+                title: 'Pão Caseiro Fofinho',
                 category: 'pao',
                 tag: 'Pães',
-                prepTime: '2h 30min',
-                yield: '2 pães grandes',
+                prepTime: '1h 30min',
+                yield: '2 pães',
+                isFeatured: false,
                 image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
-                    '1kg de farinha de trigo de alta qualidade',
+                    '1kg de farinha de trigo',
                     '10g de fermento biológico seco',
-                    '2 colheres (sopa) de açúcar',
+                    '3 colheres (sopa) de açúcar',
                     '1 colher (sopa) de sal',
-                    '2 colheres (sopa) de manteiga',
-                    '600ml de água morna'
+                    '2 xícaras de água morna',
+                    '1/2 xícara de óleo'
                 ],
                 steps: [
-                    'Em uma tigela grande, misture a farinha, o fermento e o açúcar.',
-                    'Adicione a água morna aos poucos e comece a sovar a massa.',
-                    'Acrescente o sal e a manteiga, sovando por 15 minutos até atingir o ponto de véu.',
-                    'Deixe a massa descansar coberta por 1 hora até dobrar de volume.',
-                    'Modele os pães, coloque em formas e deixe crescer por mais 40 minutos.',
-                    'Asse a 200°C por 30 a 35 minutos até a casca ficar dourada e crocante.'
+                    'Misture o fermento, o açúcar e a água morna em uma tigela.',
+                    'Adicione o óleo, o sal e a farinha de trigo aos poucos, sovando até a massa soltar das mãos.',
+                    'Deixe descansar por 40 minutos até dobrar de tamanho.',
+                    'Modele os pães, coloque em formas e asse a 180°C por 30 minutos.'
                 ]
             },
             {
@@ -791,51 +843,137 @@
                 title: 'Pão de Queijo Tradicional Mineiro',
                 category: 'pao',
                 tag: 'Pão de Queijo',
-                prepTime: '50 min',
+                prepTime: '45 min',
                 yield: '30 unidades',
+                isFeatured: true,
                 image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '500g de polvilho azedo',
-                    '1 xícara de leite integral',
+                    '1 xícara de leite',
                     '1/2 xícara de óleo',
                     '1 colher (chá) de sal',
-                    '2 a 3 ovos',
-                    '300g de queijo meia cura ou canastra ralado'
+                    '2 ovos',
+                    '300g de queijo ralado (meia cura ou mussarela)'
                 ],
                 steps: [
-                    'Ferva o leite com o óleo e o sal.',
-                    'Em um recipiente, escalde o polvilho azedo jogando o líquido fervente e misture bem com uma colher. Deixe esfriar.',
-                    'Adicione os ovos um a um, sovando a massa com as mãos.',
-                    'Acrescente o queijo ralado e sove até que a massa fique homogênea e levemente grudenta.',
-                    'Unte as mãos com óleo, faça bolinhas e coloque em uma assadeira.',
-                    'Asse em forno pré-aquecido a 200°C por 30 minutos ou até dourarem.'
+                    'Ferva o leite, o óleo e o sal.',
+                    'Escalde o polvilho jogando a mistura fervente por cima e misture bem. Deixe esfriar.',
+                    'Adicione os ovos um a um e depois o queijo ralado, sovando bem.',
+                    'Faça bolinhas com as mãos untadas em óleo e asse a 200°C por 30 minutos.'
+                ]
+            },
+            {
+                id: 'pao-queijo-frigideira',
+                title: 'Pão de Queijo de Frigideira Rápido',
+                category: 'pao',
+                tag: 'Pão de Queijo',
+                prepTime: '10 min',
+                yield: '1 porção',
+                isFeatured: false,
+                image: 'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=600&q=80',
+                ingredients: [
+                    '1 ovo',
+                    '2 colheres (sopa) de goma de tapioca ou polvilho',
+                    '1 colher (sopa) de requeijão',
+                    '1 pitada de sal',
+                    '2 colheres (sopa) de queijo ralado'
+                ],
+                steps: [
+                    'Em uma tigela pequena, bata todos os ingredientes com um garfo.',
+                    'Despeje em uma frigideira antiaderente levemente untada.',
+                    'Deixe dourar em fogo baixo de um lado e depois vire para dourar o outro lado.'
                 ]
             },
             {
                 id: 'risoto-alho-poro',
-                title: 'Risoto de Alho-Poró para o Jantar',
+                title: 'Risoto de Alho-Poró Cremoso',
                 category: 'jantar',
-                tag: 'Prato Principal',
+                tag: 'Jantar',
                 prepTime: '35 min',
                 yield: '4 porções',
+                isFeatured: true,
                 image: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '2 xícaras de arroz arbóreo',
-                    '2 talos de alho-poró fatiados em rodelas finas',
-                    '1/2 xícara de vinho branco seco',
+                    '2 talos de alho-poró fatiados',
+                    '1/2 xícara de vinho branco',
                     '1 litro de caldo de legumes quente',
-                    '2 colheres (sopa) de manteiga gelada',
-                    '100g de queijo parmesão ralado na hora',
-                    '1 colher (sopa) de azeite de oliva',
-                    'Sal e pimenta-do-reino a gosto'
+                    '2 colheres (sopa) de manteiga',
+                    '100g de queijo parmesão'
                 ],
                 steps: [
-                    'Em uma panela, aqueça o azeite e doure metade do alho-poró. Adicione o arroz arbóreo e refogue por 2 minutos.',
-                    'Adicione o vinho branco e mexa até evaporar completamente.',
-                    'Vá adicionando o caldo de legumes quente, uma concha por vez, mexendo sempre até o arroz absorver o líquido antes de colocar mais.',
-                    'Quando o arroz estiver al dente (aprox. 18-20 min), acrescente o restante do alho-poró fresco.',
-                    'Desligue o fogo, adicione a manteiga gelada e o queijo parmesão. Misture vigorosamente para criar cremosidade.',
-                    'Ajuste o sal e a pimenta e sirva imediatamente.'
+                    'Refogue o alho-poró no azeite, adicione o arroz e o vinho branco.',
+                    'Vá adicionando o caldo quente aos poucos, mexendo sempre até o arroz ficar macio.',
+                    'Finalize com a manteiga gelada e o queijo parmesão para dar cremosidade.'
+                ]
+            },
+            {
+                id: 'estrogonofe-frango',
+                title: 'Estrogonofe de Frango Suculento',
+                category: 'jantar',
+                tag: 'Jantar',
+                prepTime: '30 min',
+                yield: '4 porções',
+                isFeatured: true,
+                image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80',
+                ingredients: [
+                    '500g de peito de frango em cubos',
+                    '1 caixa de creme de leite',
+                    '2 colheres (sopa) de ketchup',
+                    '1 colher (sopa) de mostarda',
+                    '1/2 cebola picada',
+                    'Sal e pimenta a gosto'
+                ],
+                steps: [
+                    'Dourar a cebola no azeite e refogar os cubos de frango até dourarem.',
+                    'Adicionar o ketchup, a mostarda e temperar com sal e pimenta.',
+                    'Desligar o fogo, misturar o creme de leite e servir bem quente com batata palha.'
+                ]
+            },
+            {
+                id: 'macarrao-carbonara',
+                title: 'Macarrão à Carbonara Fácil',
+                category: 'jantar',
+                tag: 'Jantar',
+                prepTime: '20 min',
+                yield: '2 porções',
+                isFeatured: false,
+                image: 'https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=600&q=80',
+                ingredients: [
+                    '200g de espaguete',
+                    '100g de bacon em cubos',
+                    '2 gemas de ovo + 1 ovo inteiro',
+                    '50g de queijo parmesão ralado',
+                    'Pimenta-do-reino moída na hora'
+                ],
+                steps: [
+                    'Cozinhe o espaguete em água salgada.',
+                    'Frite o bacon em uma frigideira até ficar crocante.',
+                    'Em uma tigela, misture os ovos com o queijo parmesão.',
+                    'Junte a massa quente ao bacon, desligue o fogo e adicione a mistura de ovos, mexendo rapidamente para criar um creme.'
+                ]
+            },
+            {
+                id: 'escondidinho-carne-moida',
+                title: 'Escondidinho de Batata com Carne Moída',
+                category: 'jantar',
+                tag: 'Jantar',
+                prepTime: '40 min',
+                yield: '6 porções',
+                isFeatured: false,
+                image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+                ingredients: [
+                    '500g de carne moída refogada e temperada',
+                    '6 batatas médias cozidas e amassadas',
+                    '1/2 xícara de leite',
+                    '1 colher (sopa) de manteiga',
+                    '150g de queijo mussarela ralado',
+                    'Sal a gosto'
+                ],
+                steps: [
+                    'Faça um purê misturando as batatas amassadas, a manteiga, o leite e o sal.',
+                    'Em um refratário, faça uma camada de purê, adicione a carne moída temperada e cubra com o restante do purê.',
+                    'Salpique o queijo mussarela por cima e leve ao forno para gratinar por 15 minutos.'
                 ]
             }
         ];
@@ -857,18 +995,19 @@
             const activeBtn = document.getElementById(`btn-${tabName}`);
             if (activeBtn) activeBtn.classList.add('active');
 
-            // Resetar visibilidade dos detalhes ao mudar de aba
             if (tabName === 'receitas') {
                 closeRecipeDetail();
             }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // RENDERIZAR DESTAQUES
+        // RENDERIZAR DESTAQUES (APENAS 5 RECEITAS COM ATALHO DIRETO PARA VER A RECEITA)
         function renderFeatured() {
             const grid = document.getElementById('featured-grid');
             grid.innerHTML = '';
-            recipes.slice(0, 3).forEach(recipe => {
-                grid.appendChild(createRecipeCard(recipe));
+            const featuredList = recipes.filter(r => r.isFeatured);
+            featuredList.forEach(recipe => {
+                grid.appendChild(createRecipeCard(recipe, true));
             });
         }
 
@@ -877,15 +1016,23 @@
             const grid = document.getElementById('main-recipe-grid');
             grid.innerHTML = '';
             items.forEach(recipe => {
-                grid.appendChild(createRecipeCard(recipe));
+                grid.appendChild(createRecipeCard(recipe, false));
             });
         }
 
-        // CRIAR ELEMENTO CARD DE RECEITA
-        function createRecipeCard(recipe) {
+        // CRIAR ELEMENTO CARD DE RECEITA (COM REDIRECIONAMENTO CORRETO)
+        function createRecipeCard(recipe, isFromHome = false) {
             const card = document.createElement('div');
             card.className = 'recipe-card';
-            card.onclick = () => openRecipeDetail(recipe.id);
+            
+            // Ação de clique: se estiver na Home, muda para a aba de Receitas e abre o detalhe da receita selecionada
+            card.onclick = () => {
+                if (isFromHome) {
+                    switchTab('receitas');
+                }
+                openRecipeDetail(recipe.id);
+            };
+
             card.innerHTML = `
                 <img src="${recipe.image}" alt="${recipe.title}" class="recipe-img">
                 <div class="recipe-body">
@@ -922,6 +1069,10 @@
 
             document.getElementById('detail-tag').innerText = recipe.tag;
             document.getElementById('detail-title').innerText = recipe.title;
+            
+            const detailImg = document.getElementById('detail-image');
+            detailImg.src = recipe.image;
+            detailImg.alt = recipe.title;
 
             const ingList = document.getElementById('detail-ingredients');
             ingList.innerHTML = recipe.ingredients.map(ing => `<li>${ing}</li>`).join('');
@@ -932,6 +1083,8 @@
             document.getElementById('main-recipe-grid').style.display = 'none';
             document.querySelector('.filters').style.display = 'none';
             document.getElementById('recipe-view').style.display = 'block';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function closeRecipeDetail() {
@@ -961,7 +1114,7 @@
                 resultsGrid.innerHTML = '<p style="color: var(--text-muted);">Nenhuma receita encontrada para os termos buscados.</p>';
             } else {
                 filtered.forEach(recipe => {
-                    resultsGrid.appendChild(createRecipeCard(recipe));
+                    resultsGrid.appendChild(createRecipeCard(recipe, true));
                 });
             }
         }
@@ -1015,8 +1168,10 @@
                 return 'No <strong>Bolo de Milho</strong>: Você pode substituir o flocão de milho por fubá tradicional na mesma proporção. Dica tech: adicione 50g de coco ralado para aumentar o índice de umidade!';
             } else if (q.includes('risoto') || q.includes('arroz')) {
                 return 'Para o <strong>Risoto</strong>: O segredo é nunca lavar o arroz arbóreo, pois você precisa do amido para dar o ponto cremoso. Caso não tenha vinho branco, pode usar algumas gotas de suco de limão no caldo!';
+            } else if (q.includes('estrogonofe') || q.includes('creme de leite')) {
+                return 'Para o <strong>Estrogonofe</strong>: Se não tiver creme de leite, você pode usar iogurte natural não adoçado ou uma mistura de requeijão com um pouquinho de leite para dar o ponto!';
             } else if (q.includes('pão') || q.includes('trigo')) {
-                return 'Para a fermentação de <strong>Pães</strong>: Se a sua cozinha estiver fria (abaixo de 20°C), coloque a massa para descansar dentro do forno desligado com uma xícara de água quente ao lado.';
+                return 'Para a fermentação de <strong>Pães</strong>: Se a sua cozinha estiver fria, coloque a massa para descansar dentro do forno desligado com uma xícara de água quente ao lado.';
             } else {
                 return `Entendi sua dúvida sobre "<code>${query}</code>". Para obter o melhor resultado no cozimento ou panificação, recomendo manter a proporção exata de líquidos e farinha. Posso te ajudar com substituição de algum ingrediente específico?`;
             }
