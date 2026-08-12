@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+import os
+
+html_content = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -607,7 +609,6 @@
     </header>
 
     <main>
-        <!-- ABA 1: INÍCIO -->
         <div id="tab-home" class="tab-content active">
             <section class="hero">
                 <h1>A arte da boa culinária com a precisão da tecnologia.</h1>
@@ -637,12 +638,10 @@
                     <h2>Destaques do Dia</h2>
                 </div>
                 <div class="recipe-grid" id="featured-grid">
-                    <!-- Inserido dinamicamente via JS (5 Receitas) -->
-                </div>
+                    </div>
             </section>
         </div>
 
-        <!-- ABA 2: RECEITAS -->
         <div id="tab-receitas" class="tab-content">
             <div class="section-header">
                 <h2>Catálogo de Receitas</h2>
@@ -656,10 +655,8 @@
             </div>
 
             <div class="recipe-grid" id="main-recipe-grid">
-                <!-- Inserido dinamicamente via JS (10 Receitas) -->
-            </div>
+                </div>
 
-            <!-- VIEW DE DETALHES DA RECEITA -->
             <div id="recipe-view" style="display: none;" class="recipe-detail">
                 <div class="recipe-detail-header">
                     <div>
@@ -674,15 +671,13 @@
                         <div class="ingredients-box">
                             <h3>Ingredientes</h3>
                             <ul class="ingredients-list" id="detail-ingredients">
-                                <!-- Inserido via JS -->
-                            </ul>
+                                </ul>
                         </div>
                     </div>
                     <div class="steps-box">
                         <h3>Modo de Preparo</h3>
                         <ol class="steps-list" id="detail-steps">
-                            <!-- Inserido via JS -->
-                        </ol>
+                            </ol>
                         <button class="ai-prompt-btn" onclick="askAiAboutCurrentRecipe()">
                             🤖 Dúvidas sobre esta receita? Pergunte à IA
                         </button>
@@ -691,21 +686,18 @@
             </div>
         </div>
 
-        <!-- ABA 3: PESQUISA -->
         <div id="tab-pesquisa" class="tab-content">
             <div class="section-header">
                 <h2>Pesquisa Inteligente</h2>
             </div>
             <div class="search-box">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="search-input" class="search-input" placeholder="Digite um ingrediente ou nome (ex: milho, frango, batata, chocolate)..." oninput="handleSearch()">
+                <input type="text" id="search-input" class="search-input" placeholder="Digite um ingrediente ou nome (ex: milho, frango, batata, chocolate, strogonoff)..." oninput="handleSearch()">
             </div>
             <div class="recipe-grid" id="search-results-grid">
-                <!-- Resultados da busca -->
-            </div>
+                </div>
         </div>
 
-        <!-- ABA 4: CHEF IA -->
         <div id="tab-ia" class="tab-content">
             <div class="section-header">
                 <h2>Chef Virtual IA</h2>
@@ -724,7 +716,7 @@
                     </div>
                 </div>
                 <div class="ai-chat-input">
-                    <input type="text" id="chat-input" class="ai-input-field" placeholder="Ex: Como substituir o creme de leite no estrogonofe?" onkeypress="handleKeyPress(event)">
+                    <input type="text" id="chat-input" class="ai-input-field" placeholder="Ex: Como substituir o creme de leite no Strogonoff?" onkeypress="handleKeyPress(event)">
                     <button class="btn-send" onclick="sendMessage()">Enviar</button>
                 </div>
             </div>
@@ -737,7 +729,7 @@
     </footer>
 
     <script>
-        // BASE DE DADOS COM 10 RECEITAS FÁCEIS E IMAGENS EXATAS
+        // BASE DE DADOS COM IMAGENS REAIS E CORRESPONDENTES
         const recipes = [
             {
                 id: 'bolo-milho',
@@ -747,7 +739,7 @@
                 prepTime: '45 min',
                 yield: '8 porções',
                 isFeatured: true,
-                image: 'https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=600&q=80',
+                image: 'https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '1 lata de milho verde (com líquido)',
                     '1 lata de açúcar',
@@ -870,7 +862,7 @@
                 prepTime: '10 min',
                 yield: '1 porção',
                 isFeatured: false,
-                image: 'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=600&q=80',
+                image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80',
                 ingredients: [
                     '1 ovo',
                     '2 colheres (sopa) de goma de tapioca ou polvilho',
@@ -908,8 +900,8 @@
                 ]
             },
             {
-                id: 'estrogonofe-frango',
-                title: 'Estrogonofe de Frango Suculento',
+                id: 'strogonoff-frango',
+                title: 'Strogonoff de Frango Suculento',
                 category: 'jantar',
                 tag: 'Jantar',
                 prepTime: '30 min',
@@ -1001,7 +993,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // RENDERIZAR DESTAQUES (APENAS 5 RECEITAS COM ATALHO DIRETO PARA VER A RECEITA)
+        // RENDERIZAR DESTAQUES
         function renderFeatured() {
             const grid = document.getElementById('featured-grid');
             grid.innerHTML = '';
@@ -1020,12 +1012,11 @@
             });
         }
 
-        // CRIAR ELEMENTO CARD DE RECEITA (COM REDIRECIONAMENTO CORRETO)
+        // CRIAR ELEMENTO CARD DE RECEITA
         function createRecipeCard(recipe, isFromHome = false) {
             const card = document.createElement('div');
             card.className = 'recipe-card';
             
-            // Ação de clique: se estiver na Home, muda para a aba de Receitas e abre o detalhe da receita selecionada
             card.onclick = () => {
                 if (isFromHome) {
                     switchTab('receitas');
@@ -1141,7 +1132,6 @@
 
             const chatMessages = document.getElementById('chat-messages');
 
-            // Mensagem do usuário
             const userMsg = document.createElement('div');
             userMsg.className = 'message user';
             userMsg.innerText = text;
@@ -1150,7 +1140,6 @@
             input.value = '';
             chatMessages.scrollTop = chatMessages.scrollHeight;
 
-            // Resposta simulada da IA
             setTimeout(() => {
                 const botMsg = document.createElement('div');
                 botMsg.className = 'message bot';
@@ -1168,8 +1157,8 @@
                 return 'No <strong>Bolo de Milho</strong>: Você pode substituir o flocão de milho por fubá tradicional na mesma proporção. Dica tech: adicione 50g de coco ralado para aumentar o índice de umidade!';
             } else if (q.includes('risoto') || q.includes('arroz')) {
                 return 'Para o <strong>Risoto</strong>: O segredo é nunca lavar o arroz arbóreo, pois você precisa do amido para dar o ponto cremoso. Caso não tenha vinho branco, pode usar algumas gotas de suco de limão no caldo!';
-            } else if (q.includes('estrogonofe') || q.includes('creme de leite')) {
-                return 'Para o <strong>Estrogonofe</strong>: Se não tiver creme de leite, você pode usar iogurte natural não adoçado ou uma mistura de requeijão com um pouquinho de leite para dar o ponto!';
+            } else if (q.includes('strogonoff') || q.includes('estrogonofe') || q.includes('creme de leite')) {
+                return 'Para o <strong>Strogonoff</strong>: Se não tiver creme de leite, você pode usar iogurte natural não adoçado ou uma mistura de requeijão com um pouquinho de leite para dar o ponto!';
             } else if (q.includes('pão') || q.includes('trigo')) {
                 return 'Para a fermentação de <strong>Pães</strong>: Se a sua cozinha estiver fria, coloque a massa para descansar dentro do forno desligado com uma xícara de água quente ao lado.';
             } else {
@@ -1178,4 +1167,10 @@
         }
     </script>
 </body>
-</html>
+</html>"""
+
+output_file = 'index.html'
+with open(output_file, 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print(f"File updated successfully: {output_file}")
